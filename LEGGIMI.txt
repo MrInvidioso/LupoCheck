@@ -1,0 +1,23 @@
+﻿LUPO CHECK - by RavnVarg (TikTok @mrinvidioso)
+==============================================
+
+COME SI USA
+1. Estrai la cartella dallo zip (tasto destro > Estrai tutto).
+2. Doppio clic su "Avvia_LupoCheck.bat".
+3. Dopo qualche secondo si apre il report nel browser.
+
+COSA FA
+Controlla le impostazioni del PC che spesso sono sbagliate di fabbrica
+(velocita' della RAM e profilo XMP/EXPO, dual channel, Hz del monitor,
+cavo del monitor, Resizable BAR, modalita' BIOS, disco, spazio libero,
+driver della scheda video, risparmio energetico) e ti dice cosa fare.
+
+COSA NON FA
+- Non modifica NIENTE: legge solo le informazioni di Windows.
+- Non invia niente su internet.
+- Non serve installare nulla e non servono permessi da amministratore.
+
+Il codice e' tutto dentro LupoCheck.ps1: si apre con il Blocco note
+e si puo' leggere riga per riga.
+
+Il report viene salvato in: %TEMP%\LupoCheck_Report.html
