@@ -4,7 +4,9 @@
 COME SI USA
 1. Estrai la cartella dallo zip (tasto destro > Estrai tutto).
 2. Doppio clic su "Avvia_LupoCheck.bat".
-3. Dopo qualche secondo si apre il report nel browser.
+3. Se Windows mostra "Autore sconosciuto" o "Windows ha protetto il PC",
+   e' normale per i file non firmati: clicca Esegui (o Ulteriori informazioni > Esegui comunque).
+4. Dopo qualche secondo si apre il report nel browser.
 
 COSA FA
 Controlla le impostazioni del PC che spesso sono sbagliate di fabbrica
