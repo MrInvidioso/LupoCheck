@@ -375,8 +375,22 @@ requestAnimationFrame(tick);
 
 '@
 $html = $html.Replace('__DATA__', $json)
-$out = Join-Path $env:TEMP 'LupoCheck_Report.html'
-[IO.File]::WriteAllText($out, $html, (New-Object Text.UTF8Encoding($true)))
+# Il report va in una cartella tutta sua (non in TEMP, dove alcuni antivirus o
+# le pulizie automatiche bloccano o cancellano i file). Se non si riesce, si prova
+# la cartella successiva.
+$out = $null
+$dirs = @((Join-Path $env:LOCALAPPDATA 'LupoCheck'), (Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'LupoCheck'), $env:TEMP)
+foreach ($d in $dirs) {
+    try {
+        if (-not $d) { continue }
+        if (-not (Test-Path -LiteralPath $d)) { New-Item -ItemType Directory -Path $d -Force -ErrorAction Stop | Out-Null }
+        $try = Join-Path $d 'LupoCheck_Report.html'
+        [IO.File]::WriteAllText($try, $html, (New-Object Text.UTF8Encoding($true)))
+        [void][IO.File]::ReadAllBytes($try)
+        $out = $try
+        break
+    } catch { }
+}
 
 Say ''
 $col = if ($score -ge 85) { 'Green' } elseif ($score -ge 60) { 'Yellow' } else { 'Red' }
@@ -384,9 +398,18 @@ Say "   PC IN FORMA: $score / 100" $col
 $nr = @($checks | Where-Object { $_.s -eq 'r' }).Count; $ny = @($checks | Where-Object { $_.s -eq 'y' }).Count
 Say "   Da sistemare: $nr   Da controllare: $ny" Gray
 Say ''
-Say "   Report: $out" DarkGray
-Say '   Lo apro nel browser...' Cyan
-Start-Process $out
+if ($out) {
+    Say "   Report: $out" DarkGray
+    Say '   Lo apro nel browser...' Cyan
+    # explorer.exe apre il report col browser predefinito come utente normale,
+    # anche se Lupo Check e' stato avviato come amministratore.
+    try { Start-Process -FilePath 'explorer.exe' -ArgumentList ('"' + $out + '"') -ErrorAction Stop }
+    catch { try { Start-Process $out -ErrorAction Stop } catch { Say '   Non riesco ad aprirlo da solo: apri a mano il file qui sopra.' Yellow } }
+    Say '   Se il browser dice "Accesso negato", apri a mano il file qui sopra' DarkGray
+    Say '   (doppio clic) oppure avvia Lupo Check senza "Esegui come amministratore".' DarkGray
+} else {
+    Say '   Non sono riuscito a salvare il report (antivirus o permessi).' Yellow
+}
 Say ''
 Say '   Premi INVIO per chiudere.' DarkGray
 [void](Read-Host)

@@ -22,4 +22,5 @@ COSA NON FA
 Il codice e' tutto dentro LupoCheck.ps1: si apre con il Blocco note
 e si puo' leggere riga per riga.
 
-Il report viene salvato in: %TEMP%\LupoCheck_Report.html
+Il report viene salvato in: %LOCALAPPDATA%\LupoCheck\LupoCheck_Report.html
+(se il browser dice "Accesso negato", apri a mano quel file con doppio clic)
